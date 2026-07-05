@@ -1,0 +1,583 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================
+// GUILD SETTINGS
+// ============================================================
+
+model Guild {
+  id       String @id // Discord guild ID
+  language String @default("en")
+
+  // Module toggles
+  moderationEnabled  Boolean @default(true)
+  automodEnabled     Boolean @default(false)
+  economyEnabled     Boolean @default(false)
+  levelingEnabled    Boolean @default(false)
+  ticketsEnabled     Boolean @default(false)
+  welcomeEnabled     Boolean @default(false)
+  loggingEnabled     Boolean @default(false)
+  suggestionsEnabled Boolean @default(false)
+  starboardEnabled   Boolean @default(false)
+  giveawayEnabled    Boolean @default(false)
+
+  // Feature channels
+  countingChannelId      String?
+  bumpReminderChannelId  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  warnings       Warning[]
+  modCases       ModCase[]
+  automodConfig  AutoModConfig?
+  welcomeConfig  WelcomeConfig?
+  logConfig      LogConfig?
+  ticketConfig   TicketConfig?
+  starboardConfig StarboardConfig?
+  suggestConfig  SuggestConfig?
+  levelConfig    LevelConfig?
+  economyConfig  EconomyConfig?
+  members        GuildMember[]
+  tickets        Ticket[]
+  giveaways      Giveaway[]
+  suggestions    Suggestion[]
+  reactionRoles  ReactionRole[]
+  reminders      Reminder[]
+  afkUsers       AFK[]
+  starMessages   StarboardMessage[]
+  tempRoles      TempRole[]
+  rolePermissions RolePermission[]
+  customResponses CustomResponse[]
+}
+
+// ============================================================
+// MEMBER DATA (per-guild)
+// ============================================================
+
+model GuildMember {
+  id      String @id @default(cuid())
+  guildId String
+  userId  String
+
+  // Economy
+  wallet Int @default(0)
+  bank   Int @default(0)
+
+  // Leveling
+  xp       Int @default(0)
+  level    Int @default(0)
+  messages Int @default(0)
+
+  // Timestamps for cooldowns
+  dailyClaimedAt  DateTime?
+  weeklyClaimedAt DateTime?
+  workCooldownAt  DateTime?
+  crimeCooldownAt DateTime?
+  robCooldownAt   DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  guild    Guild     @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  warnings Warning[]
+  inventory InventoryItem[]
+  stickyRoles StickyRole[]
+
+  @@unique([guildId, userId])
+  @@index([guildId])
+  @@index([userId])
+  @@index([guildId, xp])
+  @@index([guildId, wallet])
+}
+
+// ============================================================
+// MODERATION
+// ============================================================
+
+model Warning {
+  id       Int    @id @default(autoincrement())
+  guildId  String
+  userId   String
+  moderatorId String
+  reason   String
+  createdAt DateTime @default(now())
+
+  guild  Guild       @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  member GuildMember? @relation(fields: [guildId, userId], references: [guildId, userId], onDelete: Cascade)
+
+  @@index([guildId, userId])
+}
+
+model ModCase {
+  id          Int    @id @default(autoincrement())
+  guildId     String
+  userId      String
+  moderatorId String
+  action      String // ban, kick, mute, warn, unban, unmute, timeout
+  reason      String @default("No reason provided")
+  duration    String? // for mutes/timeouts
+  createdAt   DateTime @default(now())
+
+  guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@index([guildId])
+  @@index([guildId, userId])
+}
+
+// ============================================================
+// AUTO-MODERATION
+// ============================================================
+
+model AutoModConfig {
+  id      String @id @default(cuid())
+  guildId String @unique
+
+  // Anti-spam
+  antiSpamEnabled   Boolean @default(false)
+  antiSpamThreshold Int     @default(5) // messages
+  antiSpamInterval  Int     @default(5) // seconds
+  antiSpamAction    String  @default("warn") // warn, mute, kick, ban
+
+  // Anti-link
+  antiLinkEnabled Boolean @default(false)
+  antiLinkAction  String  @default("delete") // delete, warn, mute
+
+  // Anti-invite
+  antiInviteEnabled Boolean @default(false)
+  antiInviteAction  String  @default("delete")
+
+  // Anti-caps
+  antiCapsEnabled   Boolean @default(false)
+  antiCapsThreshold Int     @default(70) // percentage
+  antiCapsMinLength Int     @default(10) // minimum characters
+
+  // Anti-mention spam
+  antiMentionEnabled   Boolean @default(false)
+  antiMentionThreshold Int     @default(5)
+
+  // Word filter
+  wordFilterEnabled Boolean @default(false)
+  filteredWords     String  @default("[]") // JSON array
+
+  // Anti-raid
+  antiRaidEnabled   Boolean @default(false)
+  antiRaidThreshold Int     @default(10) // joins per interval
+  antiRaidInterval  Int     @default(10) // seconds
+  antiRaidAction    String  @default("kick")
+
+  // Whitelisted channels and roles (JSON arrays of IDs)
+  whitelistedChannels String @default("[]")
+  whitelistedRoles    String @default("[]")
+
+  // Log channel for automod actions
+  logChannelId String?
+
+  guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+}
+
+// ============================================================
+// ECONOMY
+// ============================================================
+
+model EconomyConfig {
+  id      String @id @default(cuid())
+  guildId String @unique
+
+  currencyName   String @default("coins")
+  currencySymbol String @default("<:coin:>")
+  dailyAmount    Int    @default(100)
+  weeklyAmount   Int    @default(700)
+  workMinReward  Int    @default(50)
+  workMaxReward  Int    @default(200)
+  crimeMinReward Int    @default(100)
+  crimeMaxReward Int    @default(500)
+  crimeFailRate  Int    @default(40) // percentage
+  robFailRate    Int    @default(50)
+  robMaxPercent  Int    @default(30) // max % of target wallet
+  startingBalance Int   @default(0)
+
+  guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+}
+
+model ShopItem {
+  id          Int    @id @default(autoincrement())
+  guildId     String
+  name        String
+  description String @default("")
+  price       Int
+  roleId      String? // optional role reward
+  maxStock    Int     @default(-1) // -1 = unlimited
+  currentStock Int    @default(-1)
+  isEnabled   Boolean @default(true)
+  createdAt   DateTime @default(now())
+
+  @@index([guildId])
+  @@unique([guildId, name])
+}
+
+model InventoryItem {
+  id       Int    @id @default(autoincrement())
+  memberId String
+  itemName String
+  quantity Int    @default(1)
+  acquiredAt DateTime @default(now())
+
+  member GuildMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([memberId, itemName])
+}
+
+// ============================================================
+// LEVELING
+// ============================================================
+
+model LevelConfig {
+  id      String @id @default(cuid())
+  guildId String @unique
+
+  xpPerMessage   Int    @default(15)
+  xpCooldown     Int    @default(60) // seconds between XP gains
+  xpMultiplier   Float  @default(1.0)
+  levelUpChannel String? // channel ID or null for current channel
+  levelUpMessage String  @default("Congratulations {user}! You reached level **{level}**!")
+  stackRewards   Boolean @default(false) // stack role rewards or replace
+
+  // JSON array of ignored channel IDs
+  ignoredChannels String @default("[]")
+  // JSON array of ignored role IDs
+  ignoredRoles    String @default("[]")
+
+  guild        Guild        @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  roleRewards  LevelReward[]
+}
+
+model LevelReward {
+  id            Int    @id @default(autoincrement())
+  levelConfigId String
+  level         Int
+  roleId        String
+
+  config LevelConfig @relation(fields: [levelConfigId], references: [id], onDelete: Cascade)
+
+  @@unique([levelConfigId, level])
+}
+
+// ============================================================
+// TICKETS
+// ============================================================
+
+model TicketConfig {
+  id      String @id @default(cuid())
+  guildId String @unique
+
+  categoryId     String? // category channel for tickets
+  staffRoleId    String? // role that can see tickets
+  logChannelId   String? // channel for ticket logs
+  maxOpenTickets Int     @default(3)
+  ticketMessage  String  @default("A staff member will be with you shortly.")
+  closeConfirm   Boolean @default(true)
+  transcriptEnabled Boolean @default(true)
+
+  // JSON array of ticket panel configs
+  panels String @default("[]")
+
+  guild   Guild    @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  tickets Ticket[]
+}
+
+model Ticket {
+  id         Int    @id @default(autoincrement())
+  guildId    String
+  channelId  String @unique
+  userId     String // creator
+  claimedBy  String? // staff who claimed
+  topic      String @default("General Support")
+  status     String @default("open") // open, claimed, closed
+  panelName  String?
+  createdAt  DateTime @default(now())
+  closedAt   DateTime?
+
+  guild  Guild        @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  config TicketConfig? @relation(fields: [guildId], references: [guildId])
+
+  @@index([guildId])
+  @@index([guildId, userId])
+}
+
+// ============================================================
+// WELCOME / GOODBYE
+// ============================================================
+
+model WelcomeConfig {
+  id      String @id @default(cuid())
+  guildId String @unique
+
+  // Welcome
+  welcomeEnabled   Boolean @default(false)
+  welcomeChannelId String?
+  welcomeMessage   String  @default("Welcome to the server, {user}! You are member #{count}.")
+  welcomeEmbedEnabled Boolean @default(true)
+  welcomeEmbedColor   String  @default("#5865F2")
+  welcomeEmbedImage   String? // URL
+  welcomeDmEnabled Boolean @default(false)
+  welcomeDmMessage String  @default("Welcome to **{server}**!")
+
+  // Goodbye
+  goodbyeEnabled   Boolean @default(false)
+  goodbyeChannelId String?
+  goodbyeMessage   String  @default("**{user}** has left the server. We now have {count} members.")
+  goodbyeEmbedEnabled Boolean @default(true)
+
+  // Auto-role
+  autoRoleEnabled Boolean @default(false)
+  autoRoleIds     String  @default("[]") // JSON array of role IDs
+
+  // Boost
+  boostEnabled   Boolean @default(false)
+  boostChannelId String?
+  boostMessage   String  @default("Thank you for boosting, {user}!")
+
+  guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+}
+
+// ============================================================
+// LOGGING
+// ============================================================
+
+model LogConfig {
+  id      String @id @default(cuid())
+  guildId String @unique
+
+  modLogChannelId     String?
+  messageLogChannelId String?
+  memberLogChannelId  String?
+  serverLogChannelId  String?
+  voiceLogChannelId   String?
+
+  // Event toggles (JSON object)
+  enabledEvents String @default("{}")
+
+  // JSON array of ignored channel IDs
+  ignoredChannels String @default("[]")
+
+  guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+}
+
+// ============================================================
+// GIVEAWAYS
+// ============================================================
+
+model Giveaway {
+  id        Int    @id @default(autoincrement())
+  guildId   String
+  channelId String
+  messageId String @unique
+  hostId    String
+  prize     String
+  winners   Int    @default(1)
+  endsAt    DateTime
+  ended     Boolean @default(false)
+  paused    Boolean @default(false)
+
+  // JSON array of winner user IDs
+  winnerIds String @default("[]")
+  // JSON array of required role IDs
+  requiredRoles String @default("[]")
+  // JSON array of participant user IDs
+  participants String @default("[]")
+
+  createdAt DateTime @default(now())
+
+  guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@index([guildId])
+  @@index([ended, endsAt])
+}
+
+// ============================================================
+// SUGGESTIONS
+// ============================================================
+
+model SuggestConfig {
+  id      String @id @default(cuid())
+  guildId String @unique
+
+  channelId        String?
+  reviewChannelId  String?
+  approvedChannelId String?
+  deniedChannelId  String?
+  staffRoleId      String?
+  anonymousAllowed Boolean @default(false)
+  autoThread       Boolean @default(false)
+
+  guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+}
+
+model Suggestion {
+  id         Int    @id @default(autoincrement())
+  guildId    String
+  userId     String
+  messageId  String?
+  content    String
+  status     String @default("pending") // pending, approved, denied
+  response   String?
+  reviewerId String?
+  upvotes    Int    @default(0)
+  downvotes  Int    @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@index([guildId])
+}
+
+// ============================================================
+// REACTION ROLES
+// ============================================================
+
+model ReactionRole {
+  id        Int    @id @default(autoincrement())
+  guildId   String
+  channelId String
+  messageId String
+  roleId    String
+  emoji     String
+  type      String @default("toggle") // toggle, add, remove, unique
+
+  guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, emoji])
+  @@index([guildId])
+}
+
+// ============================================================
+// STARBOARD
+// ============================================================
+
+model StarboardConfig {
+  id      String @id @default(cuid())
+  guildId String @unique
+
+  channelId  String?
+  threshold  Int    @default(3) // stars needed
+  emoji      String @default("⭐")
+  selfStar   Boolean @default(false)
+  nsfw       Boolean @default(false) // allow NSFW channels
+
+  guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+}
+
+model StarboardMessage {
+  id              Int    @id @default(autoincrement())
+  guildId         String
+  originalMessageId String @unique
+  starMessageId   String?
+  channelId       String
+  authorId        String
+  stars           Int    @default(0)
+  content         String @default("")
+  imageUrl        String?
+  createdAt       DateTime @default(now())
+
+  guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@index([guildId])
+}
+
+// ============================================================
+// UTILITIES
+// ============================================================
+
+model Reminder {
+  id      Int    @id @default(autoincrement())
+  guildId String
+  userId  String
+  channelId String
+  message String
+  remindAt DateTime
+  sent    Boolean @default(false)
+  createdAt DateTime @default(now())
+
+  guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@index([sent, remindAt])
+}
+
+model AFK {
+  id      Int    @id @default(autoincrement())
+  guildId String
+  userId  String
+  reason  String @default("AFK")
+  setAt   DateTime @default(now())
+
+  guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@unique([guildId, userId])
+}
+
+model TempRole {
+  id      Int    @id @default(autoincrement())
+  guildId String
+  userId  String
+  roleId  String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@unique([guildId, userId, roleId])
+  @@index([expiresAt])
+}
+
+model StickyRole {
+  id       Int    @id @default(autoincrement())
+  memberId String
+  roleId   String
+
+  member GuildMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([memberId, roleId])
+}
+
+// ============================================================
+// PERMISSIONS
+// ============================================================
+
+model RolePermission {
+  id       Int    @id @default(autoincrement())
+  guildId  String
+  roleId   String
+  category String // command category name
+
+  guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@unique([guildId, roleId, category])
+  @@index([guildId])
+}
+
+// ============================================================
+// CUSTOM RESPONSES
+// ============================================================
+
+model CustomResponse {
+  id       Int    @id @default(autoincrement())
+  guildId  String
+  trigger  String
+  response String
+  isEmbed  Boolean @default(false)
+  createdBy String
+  createdAt DateTime @default(now())
+
+  guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@unique([guildId, trigger])
+}

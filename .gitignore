@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+*.db
+*.db-journal
+prisma/data/
+prisma/migrations/
+
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

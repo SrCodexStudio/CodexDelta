@@ -1,0 +1,914 @@
+{
+  "common": {
+    "error": "An error occurred while executing this command.",
+    "no_permission": "You don't have permission to use this command.",
+    "no_category_permission": "Your role doesn't have access to this command category.",
+    "owner_only": "This command can only be used by the bot owner.",
+    "cooldown": "Please wait **{seconds}s** before using this command again.",
+    "no_dm": "This command can only be used in a server.",
+    "missing_permissions": "I'm missing the required permissions to do this.",
+    "user_not_found": "User not found.",
+    "role_not_found": "Role not found.",
+    "channel_not_found": "Channel not found.",
+    "invalid_duration": "Invalid duration. Use formats like: 1m, 1h, 1d, 1w.",
+    "action_cancelled": "Action cancelled.",
+    "module_disabled": "This module is disabled in this server. Enable it with `/modules enable {module}`.",
+    "higher_role": "I cannot moderate this user. Their role is higher than or equal to mine.",
+    "cannot_self": "You cannot use this command on yourself.",
+    "cannot_bot": "You cannot use this command on a bot.",
+    "cannot_owner": "You cannot use this command on the server owner.",
+    "cannot_moderate": "You cannot moderate this user. Their role is higher than yours.",
+    "not_set": "Not set"
+  },
+  "moderation": {
+    "ban": {
+      "success": "**{user}** has been banned.\n**Reason:** {reason}",
+      "already_banned": "This user is already banned.",
+      "dm": "You have been banned from **{server}**.\n**Reason:** {reason}"
+    },
+    "unban": {
+      "success": "**{user}** has been unbanned.",
+      "not_banned": "This user is not banned."
+    },
+    "kick": {
+      "success": "**{user}** has been kicked.\n**Reason:** {reason}",
+      "dm": "You have been kicked from **{server}**.\n**Reason:** {reason}"
+    },
+    "mute": {
+      "success": "**{user}** has been muted for **{duration}**.\n**Reason:** {reason}",
+      "dm": "You have been muted in **{server}** for **{duration}**.\n**Reason:** {reason}"
+    },
+    "unmute": {
+      "success": "**{user}** has been unmuted.",
+      "not_muted": "This user is not muted."
+    },
+    "timeout": {
+      "success": "**{user}** has been timed out for **{duration}**.\n**Reason:** {reason}",
+      "dm": "You have been timed out in **{server}** for **{duration}**.\n**Reason:** {reason}"
+    },
+    "untimeout": {
+      "success": "**{user}**'s timeout has been removed.",
+      "not_timed_out": "This user is not timed out."
+    },
+    "warn": {
+      "success": "**{user}** has been warned.\n**Reason:** {reason}\n**Total warnings:** {count}",
+      "dm": "You have been warned in **{server}**.\n**Reason:** {reason}"
+    },
+    "warnings": {
+      "title": "Warnings for {user}",
+      "no_warnings": "This user has no warnings.",
+      "entry": "**#{id}** | By <@{mod}> | {date}\n{reason}"
+    },
+    "clear_warns": {
+      "success": "Cleared **{count}** warning(s) for **{user}**."
+    },
+    "purge": {
+      "success": "Deleted **{count}** message(s).",
+      "no_messages": "No messages found to delete.",
+      "too_many": "You can only purge up to 100 messages at a time."
+    },
+    "slowmode": {
+      "success": "Slowmode set to **{duration}** in {channel}.",
+      "disabled": "Slowmode has been disabled in {channel}."
+    },
+    "lock": {
+      "success": "{channel} has been locked.",
+      "reason_display": "**Reason:** {reason}"
+    },
+    "unlock": {
+      "success": "{channel} has been unlocked."
+    },
+    "nick": {
+      "success": "Changed **{user}**'s nickname to **{nick}**.",
+      "reset": "Reset **{user}**'s nickname."
+    },
+    "role": {
+      "added": "Added role **{role}** to **{user}**.",
+      "removed": "Removed role **{role}** from **{user}**."
+    },
+    "softban": {
+      "success": "**{user}** has been softbanned (banned and unbanned to delete messages).\n**Reason:** {reason}"
+    },
+    "massban": {
+      "success": "Mass banned **{count}** user(s).\n**Reason:** {reason}",
+      "confirm": "Are you sure you want to ban **{count}** user(s)?"
+    },
+    "move": {
+      "success": "Moved **{user}** to **{channel}**.",
+      "not_in_voice": "This user is not in a voice channel."
+    },
+    "deafen": {
+      "success": "**{user}** has been server deafened.",
+      "undeafen": "**{user}** has been server undeafened.",
+      "not_in_voice": "This user is not in a voice channel."
+    },
+    "disconnect": {
+      "success": "**{user}** has been disconnected from voice.",
+      "not_in_voice": "This user is not in a voice channel."
+    },
+    "case": {
+      "title": "Case #{id}",
+      "not_found": "Case not found.",
+      "reason_updated": "Updated reason for case **#{id}**."
+    }
+  },
+  "automod": {
+    "config": {
+      "title": "AutoMod Configuration",
+      "updated": "AutoMod configuration updated.",
+      "enabled": "AutoMod has been **enabled**.",
+      "disabled": "AutoMod has been **disabled**."
+    },
+    "antispam": {
+      "enabled": "Anti-spam has been **enabled**. Threshold: {threshold} messages in {interval}s.",
+      "disabled": "Anti-spam has been **disabled**."
+    },
+    "antilink": {
+      "enabled": "Anti-link has been **enabled**.",
+      "disabled": "Anti-link has been **disabled**."
+    },
+    "antiinvite": {
+      "enabled": "Anti-invite has been **enabled**.",
+      "disabled": "Anti-invite has been **disabled**."
+    },
+    "anticaps": {
+      "enabled": "Anti-caps has been **enabled**. Threshold: {threshold}%.",
+      "disabled": "Anti-caps has been **disabled**."
+    },
+    "wordfilter": {
+      "added": "Added **{word}** to the word filter.",
+      "removed": "Removed **{word}** from the word filter.",
+      "list": "**Filtered words:** {words}",
+      "empty": "No words in the filter."
+    },
+    "antimention": {
+      "enabled": "Anti-mention spam has been **enabled**. Threshold: {threshold} mentions.",
+      "disabled": "Anti-mention spam has been **disabled**."
+    },
+    "antiraid": {
+      "enabled": "Anti-raid has been **enabled**. Threshold: {threshold} joins in {interval}s.",
+      "disabled": "Anti-raid has been **disabled**."
+    },
+    "whitelist": {
+      "channel_added": "Added {channel} to the automod whitelist.",
+      "channel_removed": "Removed {channel} from the automod whitelist.",
+      "role_added": "Added {role} to the automod whitelist.",
+      "role_removed": "Removed {role} from the automod whitelist."
+    }
+  },
+  "economy": {
+    "balance": {
+      "title": "{user}'s Balance",
+      "wallet": "Wallet",
+      "bank": "Bank",
+      "total": "Total"
+    },
+    "daily": {
+      "success": "You claimed your daily reward of **{amount}**!",
+      "already_claimed": "You already claimed your daily reward. Come back {time}."
+    },
+    "weekly": {
+      "success": "You claimed your weekly reward of **{amount}**!",
+      "already_claimed": "You already claimed your weekly reward. Come back {time}."
+    },
+    "work": {
+      "success": "You worked as a **{job}** and earned **{amount}**!",
+      "cooldown": "You're too tired to work. Rest until {time}."
+    },
+    "crime": {
+      "success": "You committed a crime and stole **{amount}**!",
+      "fail": "You got caught and paid a fine of **{amount}**!",
+      "cooldown": "You need to lay low for a while. Try again {time}."
+    },
+    "rob": {
+      "success": "You robbed **{target}** and stole **{amount}**!",
+      "fail": "You failed to rob **{target}** and paid **{amount}** in fines!",
+      "no_money": "**{target}** doesn't have any money to rob.",
+      "cooldown": "You can't rob anyone right now. Try again {time}."
+    },
+    "deposit": {
+      "success": "Deposited **{amount}** into your bank.",
+      "insufficient": "You don't have that much in your wallet."
+    },
+    "withdraw": {
+      "success": "Withdrew **{amount}** from your bank.",
+      "insufficient": "You don't have that much in your bank."
+    },
+    "transfer": {
+      "success": "Transferred **{amount}** to **{target}**.",
+      "insufficient": "You don't have enough money.",
+      "self": "You can't transfer money to yourself."
+    },
+    "shop": {
+      "title": "Server Shop",
+      "empty": "The shop is empty.",
+      "item": "**{name}** - {price}\n{description}"
+    },
+    "buy": {
+      "success": "You bought **{item}** for **{price}**!",
+      "insufficient": "You don't have enough money to buy this.",
+      "not_found": "Item not found in the shop.",
+      "out_of_stock": "This item is out of stock."
+    },
+    "sell": {
+      "success": "You sold **{item}** for **{price}**.",
+      "not_found": "You don't have this item."
+    },
+    "inventory": {
+      "title": "{user}'s Inventory",
+      "empty": "Your inventory is empty."
+    },
+    "leaderboard": {
+      "title": "Economy Leaderboard"
+    },
+    "slots": {
+      "title": "Slot Machine",
+      "win": "You won **{amount}**!",
+      "lose": "You lost **{amount}**. Better luck next time!",
+      "jackpot": "JACKPOT! You won **{amount}**!"
+    },
+    "coinflip": {
+      "title": "Coin Flip",
+      "win": "It's **{result}**! You won **{amount}**!",
+      "lose": "It's **{result}**! You lost **{amount}**."
+    },
+    "fish": {
+      "success": "You caught a **{fish}** and earned **{amount}**!",
+      "fail": "You didn't catch anything this time."
+    },
+    "hunt": {
+      "success": "You hunted a **{animal}** and earned **{amount}**!",
+      "fail": "The animal got away!"
+    },
+    "mine": {
+      "success": "You mined **{ore}** and earned **{amount}**!",
+      "fail": "You didn't find anything valuable."
+    },
+    "admin": {
+      "give": "Gave **{amount}** to **{user}**.",
+      "take": "Took **{amount}** from **{user}**.",
+      "set": "Set **{user}**'s balance to **{amount}**.",
+      "reset": "Reset **{user}**'s economy data."
+    }
+  },
+  "leveling": {
+    "rank": {
+      "title": "{user}'s Rank",
+      "level": "Level",
+      "xp": "XP",
+      "rank_position": "Rank",
+      "progress": "Progress"
+    },
+    "leaderboard": {
+      "title": "XP Leaderboard"
+    },
+    "rewards": {
+      "title": "Level Rewards",
+      "empty": "No level rewards configured.",
+      "entry": "Level **{level}** → {role}",
+      "added": "Added role {role} as reward for level **{level}**.",
+      "removed": "Removed reward for level **{level}**."
+    },
+    "config": {
+      "updated": "Leveling configuration updated.",
+      "xp_rate": "XP per message set to **{amount}**.",
+      "cooldown": "XP cooldown set to **{seconds}s**.",
+      "multiplier": "XP multiplier set to **{multiplier}x**.",
+      "channel": "Level-up messages will be sent in {channel}.",
+      "message": "Level-up message updated.",
+      "enabled": "Leveling has been **enabled**.",
+      "disabled": "Leveling has been **disabled**."
+    },
+    "set_level": {
+      "success": "Set **{user}**'s level to **{level}**."
+    },
+    "set_xp": {
+      "success": "Set **{user}**'s XP to **{xp}**."
+    },
+    "reset": {
+      "success": "Reset **{user}**'s XP data.",
+      "all": "Reset ALL XP data for this server."
+    },
+    "ignore": {
+      "channel_added": "XP is now ignored in {channel}.",
+      "channel_removed": "XP is no longer ignored in {channel}.",
+      "role_added": "XP is now ignored for {role}.",
+      "role_removed": "XP is no longer ignored for {role}."
+    }
+  },
+  "tickets": {
+    "setup": {
+      "success": "Ticket system configured successfully.",
+      "panel_sent": "Ticket panel sent in {channel}."
+    },
+    "create": {
+      "success": "Your ticket has been created: {channel}",
+      "max_open": "You already have the maximum number of open tickets ({max}).",
+      "panel_title": "Support Tickets",
+      "panel_description": "Click the button below to create a new ticket.",
+      "button_label": "Create Ticket",
+      "ticket_message": "Welcome {user}! {message}"
+    },
+    "close": {
+      "success": "This ticket will be closed in 5 seconds.",
+      "confirm": "Are you sure you want to close this ticket?",
+      "not_ticket": "This channel is not a ticket."
+    },
+    "add": {
+      "success": "Added **{user}** to this ticket."
+    },
+    "remove": {
+      "success": "Removed **{user}** from this ticket."
+    },
+    "claim": {
+      "success": "This ticket has been claimed by **{user}**.",
+      "already_claimed": "This ticket is already claimed by **{user}**."
+    },
+    "rename": {
+      "success": "Ticket renamed to **{name}**."
+    },
+    "transcript": {
+      "success": "Transcript saved.",
+      "generating": "Generating transcript..."
+    },
+    "stats": {
+      "title": "Ticket Statistics",
+      "total": "Total Tickets",
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "category": {
+      "already_exists": "A ticket category with that name already exists.",
+      "created": "Ticket category **{name}** created.",
+      "deleted": "Ticket category **{name}** deleted.",
+      "empty": "No ticket categories configured.",
+      "list_title": "Ticket Categories",
+      "not_found": "Ticket category **{name}** not found."
+    }
+  },
+  "welcome": {
+    "config": {
+      "enabled": "Welcome messages have been **enabled**.",
+      "disabled": "Welcome messages have been **disabled**.",
+      "channel": "Welcome channel set to {channel}.",
+      "message": "Welcome message updated.",
+      "test": "Here's a preview of the welcome message:"
+    },
+    "goodbye": {
+      "enabled": "Goodbye messages have been **enabled**.",
+      "disabled": "Goodbye messages have been **disabled**.",
+      "channel": "Goodbye channel set to {channel}.",
+      "message": "Goodbye message updated.",
+      "test": "Here's a preview of the goodbye message:"
+    },
+    "autorole": {
+      "added": "Added {role} to auto-roles.",
+      "removed": "Removed {role} from auto-roles.",
+      "list": "**Auto-roles:** {roles}",
+      "empty": "No auto-roles configured."
+    },
+    "dm": {
+      "enabled": "Welcome DMs have been **enabled**.",
+      "disabled": "Welcome DMs have been **disabled**.",
+      "message": "Welcome DM message updated."
+    },
+    "boost": {
+      "enabled": "Boost messages have been **enabled**.",
+      "disabled": "Boost messages have been **disabled**.",
+      "channel": "Boost message channel set to {channel}.",
+      "message": "Boost message updated."
+    },
+    "member_count": {
+      "success": "Member count channel set to {channel}."
+    }
+  },
+  "logging": {
+    "setlog": {
+      "success": "**{type}** logs will be sent to {channel}.",
+      "disabled": "**{type}** logs have been disabled.",
+      "types": "Available log types: `moderation`, `messages`, `members`, `server`, `voice`"
+    },
+    "config": {
+      "title": "Log Configuration",
+      "no_config": "No logging configured. Use `/setlog` to set up logging channels."
+    },
+    "events": {
+      "enabled": "Event **{event}** logging has been **enabled**.",
+      "disabled": "Event **{event}** logging has been **disabled**."
+    },
+    "case": {
+      "title": "Case #{id}",
+      "list_title": "Mod Cases for {user}",
+      "not_found": "Case not found.",
+      "reason_updated": "Updated reason for case **#{id}**.",
+      "entry": "**#{id}** | {action} | By <@{mod}> | {date}\n{reason}"
+    },
+    "ignore": {
+      "added": "Logging is now ignored in {channel}.",
+      "removed": "Logging is no longer ignored in {channel}."
+    },
+    "export": {
+      "success": "Exported **{count}** mod cases."
+    }
+  },
+  "fun": {
+    "8ball": {
+      "title": "Magic 8-Ball"
+    },
+    "coinflip_fun": {
+      "title": "Coin Flip",
+      "result": "The coin landed on **{result}**!"
+    },
+    "roll": {
+      "title": "Dice Roll",
+      "result": "You rolled a **{result}**!"
+    },
+    "rps": {
+      "title": "Rock Paper Scissors",
+      "win": "You chose **{user_choice}**, I chose **{bot_choice}**. You win!",
+      "lose": "You chose **{user_choice}**, I chose **{bot_choice}**. I win!",
+      "draw": "You chose **{user_choice}**, I chose **{bot_choice}**. It's a draw!"
+    },
+    "ship": {
+      "title": "Ship Rate",
+      "result": "**{user1}** x **{user2}**: **{percent}%** {bar}"
+    },
+    "mock": {
+      "title": "Mocked Text"
+    },
+    "reverse": {
+      "title": "Reversed Text"
+    },
+    "ascii": {
+      "title": "ASCII Art"
+    },
+    "trivia": {
+      "title": "Trivia",
+      "correct": "Correct! The answer was **{answer}**.",
+      "incorrect": "Wrong! The correct answer was **{answer}**.",
+      "timeout": "Time's up! The correct answer was **{answer}**."
+    },
+    "would_you_rather": {
+      "title": "Would You Rather?"
+    },
+    "guess_number": {
+      "title": "Guess the Number",
+      "start": "I'm thinking of a number between **1** and **{max}**. You have **{attempts}** attempts!",
+      "higher": "Too low! Try a higher number.",
+      "lower": "Too high! Try a lower number.",
+      "correct": "Correct! The number was **{number}**! You guessed it in **{attempts}** attempts.",
+      "lose": "You ran out of attempts! The number was **{number}**."
+    },
+    "tictactoe": {
+      "title": "Tic Tac Toe",
+      "turn": "It's **{user}**'s turn!",
+      "win": "**{user}** wins!",
+      "draw": "It's a draw!",
+      "challenge": "**{user}** challenges **{target}** to Tic Tac Toe!",
+      "declined": "Challenge declined.",
+      "timeout_challenge": "Challenge expired."
+    },
+    "connect4": {
+      "title": "Connect 4",
+      "turn": "It's **{user}**'s turn!",
+      "win": "**{user}** wins!",
+      "draw": "It's a draw!",
+      "challenge": "**{user}** challenges **{target}** to Connect 4!"
+    },
+    "truth_or_dare": {
+      "truth": "Truth",
+      "dare": "Dare"
+    },
+    "joke": {
+      "title": "Joke"
+    },
+    "fact": {
+      "title": "Random Fact"
+    },
+    "quote": {
+      "title": "Random Quote"
+    },
+    "hug": {
+      "success": "**{user}** hugged **{target}**!"
+    },
+    "slap": {
+      "success": "**{user}** slapped **{target}**!"
+    },
+    "meme": {
+      "title": "Random Meme"
+    }
+  },
+  "utility": {
+    "userinfo": {
+      "title": "User Info - {user}",
+      "id": "ID",
+      "created": "Account Created",
+      "joined": "Joined Server",
+      "roles": "Roles ({count})",
+      "booster": "Booster Since",
+      "not_boosting": "Not boosting"
+    },
+    "serverinfo": {
+      "title": "Server Info - {server}",
+      "owner": "Owner",
+      "created": "Created",
+      "members": "Members",
+      "channels": "Channels",
+      "roles": "Roles",
+      "boosts": "Boosts",
+      "boost_level": "Boost Level",
+      "emojis": "Emojis",
+      "verification": "Verification Level"
+    },
+    "avatar": {
+      "title": "{user}'s Avatar"
+    },
+    "banner": {
+      "title": "{user}'s Banner",
+      "no_banner": "This user doesn't have a banner."
+    },
+    "ping": {
+      "title": "Pong!",
+      "latency": "Latency",
+      "api": "API Latency"
+    },
+    "uptime": {
+      "title": "Uptime"
+    },
+    "botinfo": {
+      "title": "Bot Info",
+      "servers": "Servers",
+      "users": "Users",
+      "commands": "Commands",
+      "uptime": "Uptime",
+      "memory": "Memory",
+      "node": "Node.js",
+      "discord_js": "discord.js",
+      "developer": "Developer"
+    },
+    "poll": {
+      "title": "Poll",
+      "created": "Poll created!"
+    },
+    "remind": {
+      "set": "I'll remind you about **{message}** {time}.",
+      "reminder": "Reminder: **{message}**",
+      "list_title": "Your Reminders",
+      "no_reminders": "You have no active reminders.",
+      "deleted": "Reminder #{id} deleted."
+    },
+    "afk": {
+      "set": "You are now AFK: **{reason}**",
+      "removed": "Welcome back! Your AFK has been removed."
+    },
+    "snipe": {
+      "title": "Sniped Message",
+      "no_message": "There's nothing to snipe in this channel."
+    },
+    "color": {
+      "title": "Color: {color}"
+    },
+    "calculate": {
+      "title": "Calculator",
+      "result": "Result",
+      "invalid": "Invalid expression."
+    },
+    "roleinfo": {
+      "title": "Role Info - {role}",
+      "id": "ID",
+      "color": "Color",
+      "members": "Members",
+      "position": "Position",
+      "mentionable": "Mentionable",
+      "hoisted": "Hoisted",
+      "created": "Created"
+    },
+    "channelinfo": {
+      "title": "Channel Info - {channel}",
+      "id": "ID",
+      "type": "Type",
+      "topic": "Topic",
+      "created": "Created",
+      "slowmode": "Slowmode",
+      "nsfw": "NSFW",
+      "position": "Position"
+    },
+    "emoji_info": {
+      "title": "Emoji Info - {emoji}",
+      "not_found": "Custom emoji not found."
+    },
+    "first_message": {
+      "title": "First Message in {channel}"
+    },
+    "embed_builder": {
+      "success": "Embed sent!"
+    },
+    "timer": {
+      "started": "Timer started for **{duration}**.",
+      "finished": "{user}, your timer of **{duration}** is done!"
+    },
+    "translate": {
+      "title": "Translation"
+    },
+    "help": {
+      "title": "CodexDelta Commands",
+      "description": "Select a category from the menu below to see its commands.",
+      "category_title": "{category} Commands",
+      "no_description": "No description available.",
+      "usage": "Usage",
+      "aliases": "Aliases",
+      "cooldown_display": "Cooldown",
+      "permissions": "Required Permissions"
+    }
+  },
+  "giveaway": {
+    "start": {
+      "success": "Giveaway started!",
+      "embed_title": "{prize}",
+      "embed_footer": "Ends at",
+      "embed_description": "React with {emoji} to enter!\nHosted by: {host}\nEnds: {time}\nWinners: **{winners}**",
+      "button_label": "Enter Giveaway",
+      "already_entered": "You have already entered this giveaway.",
+      "entered": "You have entered the giveaway! ({count} entries)",
+      "invalid_duration": "Invalid duration. Use formats like: 1h, 1d, 1w.",
+      "paused": "This giveaway is currently paused."
+    },
+    "end": {
+      "success": "Giveaway ended!",
+      "winners": "Congratulations {winners}! You won **{prize}**!",
+      "no_winners": "No valid participants. Nobody won the giveaway.",
+      "not_found": "Giveaway not found.",
+      "already_ended": "This giveaway has already ended."
+    },
+    "reroll": {
+      "success": "New winner(s): {winners}! Congratulations!",
+      "announcement": "New winner(s): {winners}! Congratulations!",
+      "no_participants": "No participants to reroll from.",
+      "not_ended": "This giveaway hasn't ended yet.",
+      "not_found": "Giveaway not found."
+    },
+    "list": {
+      "title": "Active Giveaways",
+      "empty": "No active giveaways.",
+      "none": "No active giveaways in this server."
+    },
+    "pause": {
+      "paused": "Giveaway has been **paused**.",
+      "resumed": "Giveaway has been **resumed**.",
+      "already_ended": "This giveaway has already ended.",
+      "not_found": "Giveaway not found."
+    },
+    "no_winners": "No valid participants. Nobody won.",
+    "winner_announcement": "Congratulations {winners}! You won **{prize}**!"
+  },
+  "suggestion": {
+    "submit": {
+      "success": "Your suggestion has been submitted! (#{id})"
+    },
+    "approve": {
+      "success": "Suggestion **#{id}** has been approved.",
+      "already": "This suggestion has already been reviewed."
+    },
+    "deny": {
+      "success": "Suggestion **#{id}** has been denied.",
+      "already": "This suggestion has already been reviewed."
+    },
+    "config": {
+      "channel": "Suggestions channel set to {channel}.",
+      "review_channel": "Review channel set to {channel}.",
+      "staff_role": "Staff role set to {role}.",
+      "anonymous": "Anonymous suggestions: **{status}**.",
+      "approved_channel": "Approved suggestions channel set to {channel}.",
+      "auto_thread": "Auto-thread on suggestions: **{status}**.",
+      "denied_channel": "Denied suggestions channel set to {channel}.",
+      "success": "Suggestion configuration updated.",
+      "title": "Suggestion Configuration"
+    },
+    "stats": {
+      "title": "Suggestion Statistics",
+      "total": "Total",
+      "pending": "Pending",
+      "approved": "Approved",
+      "denied": "Denied",
+      "top": "Top Suggestions"
+    },
+    "already_reviewed": "This suggestion has already been reviewed.",
+    "anonymous": "Anonymous",
+    "channel_not_found": "Suggestion channel not configured. Use `/suggest-config`.",
+    "downvotes": "Downvotes",
+    "not_configured": "Suggestion system not configured. Use `/suggest-config`.",
+    "not_found": "Suggestion #{id} not found.",
+    "reason": "Reason",
+    "response": "Response",
+    "reviewer": "Reviewed by",
+    "status": {
+      "approved": "Approved",
+      "denied": "Denied",
+      "pending": "Pending"
+    },
+    "upvotes": "Upvotes"
+  },
+  "roles": {
+    "reaction_role": {
+      "created": "Reaction role created! Message sent in {channel}.",
+      "removed": "Reaction role removed.",
+      "default_description": "React to get a role!",
+      "default_title": "Reaction Roles",
+      "success": "Reaction role created in {channel}."
+    },
+    "button_role": {
+      "created": "Button role created! Message sent in {channel}.",
+      "default_description": "Click a button to get a role!",
+      "default_title": "Role Selection",
+      "success": "Button role created in {channel}."
+    },
+    "dropdown_role": {
+      "created": "Dropdown role created! Message sent in {channel}.",
+      "default_description": "Select a role from the menu below.",
+      "no_roles": "You must provide at least one role.",
+      "placeholder": "Select a role...",
+      "success": "Dropdown role created in {channel}."
+    },
+    "autorole": {
+      "added": "Added {role} to auto-roles for new members.",
+      "removed": "Removed {role} from auto-roles."
+    },
+    "role_all": {
+      "success": "Adding {role} to all members... This may take a while.",
+      "done": "Added {role} to **{count}** member(s).",
+      "progress": "Progress: {processed}/{total} ({modified} modified, {failed} failed)",
+      "started": "Processing {count} members... This may take a while."
+    },
+    "temp_role": {
+      "added": "Gave {role} to **{user}** for **{duration}**.",
+      "expired": "Temporary role {role} has expired for **{user}**.",
+      "invalid_duration": "Invalid duration. Use formats like: 1h, 1d, 1w.",
+      "member_not_found": "Member not found in this server.",
+      "role_not_editable": "I cannot assign this role. Check my role hierarchy.",
+      "role_not_found": "Role not found.",
+      "success": "Gave {role} to **{user}** for **{duration}**."
+    },
+    "sticky": {
+      "enabled": "Sticky roles have been **enabled** for {role}.",
+      "disabled": "Sticky roles have been **disabled** for {role}."
+    },
+    "auto_role": {
+      "added": "Added {role} to auto-roles.",
+      "already_added": "{role} is already an auto-role.",
+      "empty": "No auto-roles configured.",
+      "list_footer": "{count} auto-role(s) configured",
+      "list_title": "Auto-Roles",
+      "not_found": "{role} is not an auto-role.",
+      "removed": "Removed {role} from auto-roles."
+    },
+    "error_role_managed": "This role is managed by an integration and cannot be assigned.",
+    "error_role_too_high": "This role is higher than my highest role. I cannot assign it.",
+    "role_bots": {
+      "done": "Added {role} to **{count}** bot(s).",
+      "no_bots": "No bots found in this server.",
+      "processing": "Processing {count} bots...",
+      "progress": "Progress: {current}/{total}",
+      "role_not_editable": "I cannot assign this role. Check my role hierarchy.",
+      "role_not_found": "Role not found."
+    },
+    "role_humans": {
+      "done": "Added {role} to **{count}** member(s).",
+      "no_humans": "No human members found.",
+      "processing": "Processing {count} members...",
+      "progress": "Progress: {current}/{total}",
+      "role_not_editable": "I cannot assign this role. Check my role hierarchy.",
+      "role_not_found": "Role not found."
+    },
+    "role_persist": {
+      "disabled": "Sticky roles **disabled** for {role}.",
+      "enabled": "Sticky roles **enabled** for {role}.",
+      "no_members_with_role": "No members currently have this role.",
+      "role_not_found": "Role not found."
+    },
+    "sticky_roles": {
+      "member_count": "{count} member(s)",
+      "none": "No sticky roles configured.",
+      "title": "Sticky Roles"
+    }
+  },
+  "config": {
+    "setup": {
+      "title": "Server Setup",
+      "description": "Configure CodexDelta for your server.",
+      "automod_description": "Configure auto-moderation filters",
+      "automod_title": "Auto-Moderation",
+      "language_description": "Set the bot language for this server",
+      "language_title": "Language",
+      "logging_description": "Configure logging channels",
+      "logging_title": "Logging",
+      "modules_description": "Enable or disable bot modules",
+      "modules_title": "Modules",
+      "welcome_description": "Configure welcome and goodbye messages",
+      "welcome_title": "Welcome"
+    },
+    "language": {
+      "success": "Language set to **{language}**.",
+      "invalid": "Invalid language. Available: `en`, `es`."
+    },
+    "modules": {
+      "title": "Module Configuration",
+      "enabled": "Module **{module}** has been **enabled**.",
+      "disabled": "Module **{module}** has been **disabled**.",
+      "invalid": "Invalid module name.",
+      "list_title": "Available Modules",
+      "no_data": "No module data found."
+    },
+    "permissions": {
+      "granted": "Role {role} can now use **{category}** commands.",
+      "revoked": "Role {role} can no longer use **{category}** commands.",
+      "list_title": "Command Permissions",
+      "already_granted": "Role {role} already has access to **{category}** commands.",
+      "invalid_category": "Invalid category. Available: {categories}",
+      "none": "No custom permissions configured.",
+      "not_found": "Permission not found."
+    },
+    "starboard": {
+      "channel": "Starboard channel set to {channel}.",
+      "threshold": "Starboard threshold set to **{threshold}** stars.",
+      "emoji": "Starboard emoji set to {emoji}.",
+      "disabled": "Starboard has been **disabled**.",
+      "label_channel": "Channel",
+      "label_emoji": "Emoji",
+      "label_self_star": "Self-star",
+      "label_threshold": "Threshold",
+      "not_configured": "Starboard is not configured.",
+      "set_success": "Starboard settings updated.",
+      "view_title": "Starboard Configuration"
+    },
+    "counting": {
+      "channel": "Counting channel set to {channel}.",
+      "enabled": "Counting has been **enabled**.",
+      "disabled": "Counting has been **disabled**.",
+      "label_channel": "Channel",
+      "not_configured": "Counting is not configured.",
+      "set_success": "Counting channel set to {channel}.",
+      "view_title": "Counting Configuration"
+    },
+    "announcements": {
+      "channel": "Announcements channel set to {channel}.",
+      "success": "Announcement sent!"
+    },
+    "announcement": {
+      "channel_not_found": "Channel not found.",
+      "no_permission": "I don't have permission to send messages in that channel.",
+      "success": "Announcement sent successfully!"
+    },
+    "backup": {
+      "no_data": "No configuration data found for this server.",
+      "success": "Server backup exported successfully.",
+      "success_file": "Backup exported as file."
+    },
+    "bump_reminder": {
+      "disabled": "Bump reminder has been **disabled**.",
+      "label_channel": "Channel",
+      "not_configured": "Bump reminder is not configured.",
+      "set_success": "Bump reminder channel set to {channel}.",
+      "view_title": "Bump Reminder Configuration"
+    },
+    "custom_response": {
+      "add_success": "Custom response added for trigger **{trigger}**.",
+      "already_exists": "A custom response for **{trigger}** already exists.",
+      "list_title": "Custom Responses",
+      "none": "No custom responses configured.",
+      "not_found": "Custom response for **{trigger}** not found.",
+      "remove_success": "Custom response for **{trigger}** removed."
+    },
+    "dashboard": {
+      "no_data": "No configuration data. Run `/setup` to get started.",
+      "title": "Server Dashboard"
+    },
+    "invite": {
+      "github": "GitHub",
+      "invite_link": "Invite Link",
+      "servers": "Servers",
+      "title": "Invite CodexDelta",
+      "users": "Users"
+    },
+    "reset": {
+      "cancelled": "Reset cancelled.",
+      "confirm": "Are you sure you want to reset ALL bot data for this server? This action cannot be undone.",
+      "success": "All bot data for this server has been reset."
+    },
+    "restore": {
+      "cancelled": "Restore cancelled.",
+      "confirm": "Are you sure you want to restore from this backup? This will overwrite current settings.",
+      "invalid_json": "Invalid JSON data provided.",
+      "invalid_structure": "Invalid backup structure.",
+      "success": "Server configuration restored successfully."
+    },
+    "support": {
+      "discord_js": "discord.js",
+      "github": "GitHub",
+      "node": "Node.js",
+      "support_info": "Need help? Visit our GitHub for support.",
+      "title": "Support & Info",
+      "uptime": "Uptime",
+      "version": "Version"
+    }
+  }
+}
