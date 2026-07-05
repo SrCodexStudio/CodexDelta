@@ -32,7 +32,7 @@
 
 CodexDelta is a **free, open-source, all-in-one Discord bot** designed to replace multiple bots with a single, elegant solution. With **171 slash commands** across **13 categories**, it covers everything a Discord server needs: moderation, economy, leveling, tickets, auto-moderation, giveaways, and much more.
 
-Built with **TypeScript** for type safety, **Prisma ORM** for reliable data management, and a **dual-language system** (English + Espanol) that respects special characters like n, acentos, and proper grammar.
+Built with **TypeScript** for type safety, **Prisma ORM** for reliable data management, and a **dual-language system** (English + Español) that respects special characters like n, acentos, and proper grammar.
 
 **Created by [SrCodexStudio](https://github.com/SrCodexStudio)**
 
